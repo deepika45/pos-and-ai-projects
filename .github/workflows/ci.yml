@@ -1,0 +1,25 @@
+name: build and test
+on: [push, pull_request]
+jobs:
+  cpp:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [pos-checkout-engine, payment-terminal-simulator]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S ${{ matrix.project }} -B build
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [pos-rag-assistant, pos-log-triage-agent]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest
+        working-directory: ${{ matrix.project }}
