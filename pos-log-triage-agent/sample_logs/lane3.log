@@ -1,0 +1,6 @@
+2026-01-10 10:00:01 INFO  scanner item added sku=MILK
+2026-01-10 10:00:09 WARN  payment host response slow ms=4800
+2026-01-10 10:00:15 ERROR payment timeout txn=TXN-42
+2026-01-10 10:00:16 INFO  payment reversal sent txn=TXN-42
+2026-01-10 10:01:02 ERROR payment timeout txn=TXN-43
+2026-01-10 10:01:30 WARN  printer paper low
