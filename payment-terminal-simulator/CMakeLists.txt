@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.14)
+project(payment_terminal_simulator CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Threads REQUIRED)
+add_executable(demo main.cpp)
+add_executable(unit_tests tests.cpp)
+target_link_libraries(demo Threads::Threads)
+target_link_libraries(unit_tests Threads::Threads)
+# assert() must stay active in every build type
+target_compile_options(unit_tests PRIVATE $<IF:$<CXX_COMPILER_ID:MSVC>,/UNDEBUG,-UNDEBUG>)
+enable_testing()
+add_test(NAME unit_tests COMMAND unit_tests)
